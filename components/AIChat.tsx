@@ -18,7 +18,6 @@ export default function AIChat() {
     },
   ]);
   const [input, setInput] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -29,39 +28,22 @@ export default function AIChat() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSend = async (questionText?: string) => {
+  const handleSend = (questionText?: string) => {
     const messageText = (typeof questionText === 'string' ? questionText : input).trim();
-    if (!messageText || isLoading) return;
+    if (!messageText) return;
 
     if (typeof questionText !== 'string') {
       setInput('');
     }
 
-    setMessages((prev) => [...prev, { role: 'user', content: messageText }]);
-    setIsLoading(true);
-
-    try {
-      const response = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: messageText }),
-      });
-
-      const data = await response.json();
-
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: data.response || 'Sorry, I encountered an error. Please try again.' },
-      ]);
-    } catch (error) {
-      console.error('Chat error:', error);
-      setMessages((prev) => [
-        ...prev,
-        { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' },
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
+    setMessages((prev) => [
+      ...prev,
+      { role: 'user', content: messageText },
+      {
+        role: 'assistant',
+        content: 'The chat assistant requires a server and is unavailable on GitHub Pages. Please contact Hani at hani.mohamedqa@gmail.com.',
+      },
+    ]);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -155,38 +137,6 @@ export default function AIChat() {
                 </motion.div>
               ))}
  
-              {isLoading && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex justify-start"
-                >
-                  <div className="bg-[#23262f]/60 p-4 rounded border border-[#333333] border-l-4 border-l-gray-500 text-gray-300 max-w-[85%] shadow-md">
-                    <div className="flex items-center justify-between gap-4 mb-2 select-none opacity-40 text-[9px] font-mono tracking-widest uppercase">
-                      <span>AGENT_RESPONSE</span>
-                      <span>QA_BOT</span>
-                    </div>
-                    <div className="flex gap-1.5 py-1 px-2">
-                      <motion.div
-                        className="w-1.5 h-1.5 bg-coral rounded-full"
-                        animate={{ scale: [1, 1.4, 1] }}
-                        transition={{ duration: 0.6, repeat: Infinity, delay: 0 }}
-                      />
-                      <motion.div
-                        className="w-1.5 h-1.5 bg-coral rounded-full"
-                        animate={{ scale: [1, 1.4, 1] }}
-                        transition={{ duration: 0.6, repeat: Infinity, delay: 0.2 }}
-                      />
-                      <motion.div
-                        className="w-1.5 h-1.5 bg-coral rounded-full"
-                        animate={{ scale: [1, 1.4, 1] }}
-                        transition={{ duration: 0.6, repeat: Infinity, delay: 0.4 }}
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              )}
- 
               <div ref={messagesEndRef} />
             </div>
  
@@ -218,11 +168,10 @@ export default function AIChat() {
                   onKeyPress={handleKeyPress}
                   placeholder="Type a message..."
                   className="flex-1 bg-[#1a1c23] border border-[#333333] rounded px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-coral transition-colors text-sm font-sans"
-                  disabled={isLoading}
                 />
                 <motion.button
                   onClick={() => handleSend()}
-                  disabled={isLoading || !input.trim()}
+                  disabled={!input.trim()}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="bg-coral text-white px-4 rounded hover:bg-coral/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md flex items-center justify-center"

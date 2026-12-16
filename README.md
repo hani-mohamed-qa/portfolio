@@ -76,18 +76,15 @@ Edit the following files with your details:
 
 ## Deployment
 
-### Deploy to Vercel (Recommended)
+### GitHub Pages
 
-1. Push your code to GitHub
-2. Import the project on Vercel
-3. Add environment variables in Vercel dashboard
-4. Deploy!
+The `main` branch is built and deployed automatically by the GitHub Actions workflow. The published site is:
 
-### Deploy to Netlify
+https://feenak.github.io/portfolio/
 
-1. Build the project: `npm run build`
-2. Install Netlify CLI: `npm install -g netlify-cli`
-3. Deploy: `netlify deploy --prod`
+To run the same static export locally, use `npm ci` followed by `npm run build`; the generated site is written to `out/`.
+
+GitHub Pages hosts static files only. The chat assistant, visitor tracking, and CV download notifications require server-side API routes and are unavailable on this deployment. The CV file itself remains downloadable. Use a server-backed host such as Vercel or Netlify if those features are needed.
 
 ## Customization
 

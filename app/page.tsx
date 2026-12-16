@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Mail, Github, Linkedin, Award, CheckCircle, Bug, ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
 import AIChat from '../components/AIChat';
 
 const workingProjects = [
@@ -180,21 +179,6 @@ export default function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    const hasTracked = sessionStorage.getItem('portfolio-tracked');
-    if (!hasTracked) {
-      sessionStorage.setItem('portfolio-tracked', 'true');
-      fetch('/api/session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          timestamp: Date.now(),
-          page: window.location.pathname,
-        }),
-      }).catch((err) => console.error('Error sending tracking event:', err));
-    }
-  }, []);
-
   return (
     <div className="font-sans">
       {/* Navbar (Dark) */}
@@ -237,7 +221,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-wrap items-center gap-4">
                   <a href="#portfolio" className="bg-coral hover:bg-coral/90 text-white px-8 py-3.5 rounded-full font-bold tracking-widest uppercase transition-all shadow-lg hover:-translate-y-0.5 inline-block text-xs">View Work</a>
-                  <a href="/Hani-Mohamed-Sayed-Software Test Engineer.pdf" target="_blank" rel="noreferrer" className="bg-coral hover:bg-coral/90 text-white px-8 py-3.5 rounded-full font-bold tracking-widest uppercase transition-all shadow-lg hover:-translate-y-0.5 inline-block text-xs">Download CV</a>
+                  <a href="./Hani-Mohamed-Sayed-Software Test Engineer.pdf" target="_blank" rel="noreferrer" className="bg-coral hover:bg-coral/90 text-white px-8 py-3.5 rounded-full font-bold tracking-widest uppercase transition-all shadow-lg hover:-translate-y-0.5 inline-block text-xs">Download CV</a>
                 </div>
                 <div className="flex items-center gap-6 mt-10">
                   <a href="https://github.com/HaniASU" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-coral transition-colors"><Github size={20} /></a>
@@ -362,7 +346,7 @@ export default function Home() {
                 className="bg-white p-10 border-t-4 border-coral shadow-lg group hover:shadow-xl transition-shadow relative overflow-hidden"
               >
                 <span className="text-coral font-bold text-sm tracking-widest uppercase">Sep 2019 - Jul 2023</span>
-                <h4 className="text-2xl font-display font-bold text-[#1a1c23] mb-1 mt-2">Bachelor's Degree</h4>
+                <h4 className="text-2xl font-display font-bold text-[#1a1c23] mb-1 mt-2">Bachelor&apos;s Degree</h4>
                 <p className="text-gray-600 font-sans font-semibold text-sm">Faculty of Computer and Information Sciences</p>
                 <p className="text-gray-500 font-sans text-xs mt-1">Ain Shams University</p>
                 <div className="absolute top-6 right-[-30px] bg-coral text-white text-[10px] font-bold tracking-widest uppercase px-10 py-1 rotate-45 shadow-md">
