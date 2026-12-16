@@ -80,7 +80,7 @@ Edit the following files with your details:
 
 The `main` branch is built and deployed automatically by the GitHub Actions workflow. The published site is:
 
-https://feenak.github.io/portfolio/
+https://hani-mohamed-qa.github.io/portfolio/
 
 To run the same static export locally, use `npm ci` followed by `npm run build`; the generated site is written to `out/`.
 
